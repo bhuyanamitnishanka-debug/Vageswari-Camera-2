@@ -1,0 +1,916 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAGESWARI-CAMERA (DWG NO: VC-2026-EC3) — Electronic Circuit &amp; Sensor PCB Department</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-ground': '#050d08',
+        'sensor-green': '#3fb950',
+        'isp-cyan': '#00ffcc',
+        'power-rail': '#ff4d4f',
+        'data-bus': '#facc15',
+        'surface': '#050d08',
+        'surface-container-lowest': '#040a06',
+        'surface-container-low': '#0b1610',
+        'surface-container': '#101d15',
+        'surface-container-high': '#18281e',
+        'surface-container-highest': '#213428',
+        'on-surface': '#d8e6da',
+        'on-surface-variant': '#9eb3a2',
+        'outline': '#3d5444',
+        'outline-variant': '#1c2e22',
+        'primary': '#3fb950',
+        'on-primary': '#002105',
+        'secondary': '#00ffcc',
+        'on-secondary': '#002118',
+        'error': '#ff4d4f',
+        'on-error': '#2b0001',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Mono"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.04em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'pulse-trigger': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pulse-trigger': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pulse-trigger': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cad-blueprint-grid {
+      background-color: #050d08;
+      background-image:
+        linear-gradient(to right, rgba(61, 84, 68, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(61, 84, 68, 0.22) 1px, transparent 1px),
+        linear-gradient(to right, rgba(63, 185, 80, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(63, 185, 80, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+    }
+    .trace-pulse-active {
+      stroke-dasharray: 8 4;
+      animation: traceFlow 0.35s linear infinite;
+    }
+    @keyframes traceFlow {
+      to { stroke-dashoffset: -12; }
+    }
+  </style>
+</head>
+<body class="bg-blueprint-ground text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-blueprint-ground cad-blueprint-grid" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top CAD Title Block Header -->
+    <header class="border-b border-outline bg-surface-container-lowest px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-sm border border-sensor-green bg-surface-container flex items-center justify-center text-sensor-green">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">developer_board</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-wide">
+              VAGESWARI-CAMERA (DWG NO: VC-2026-EC3)
+            </h1>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-high text-sensor-green border border-sensor-green rounded-sm font-label text-label-sm uppercase">
+              <span data-design-text-token="label-sm">2-LAYER PCB</span>
+            </span>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">
+            Electronic Circuit &amp; Sensor PCB Department • FR4 1.6MM • REV 3.0
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-error -->
+        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-high text-power-rail border border-power-rail rounded-sm font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">+5V IN / +3.3V RAIL</span>
+        </span>
+        <!-- COMPONENT: badge-success -->
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-high text-isp-cyan border border-isp-cyan rounded-sm font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">DVP 8-BIT + SDIO</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main CAD Workspace: Left Schematic Canvas + Right Spec Card -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg items-stretch">
+
+      <!-- Left / Center: 2-Layer PCB Circuit Diagram -->
+      <section aria-label="2-Layer PCB Circuit Schematic" class="lg:col-span-8 xl:col-span-9 bg-surface-container-lowest border border-outline rounded-sm flex flex-col overflow-hidden">
+        <!-- Schematic Sub-header Bar -->
+        <div class="border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface uppercase">SCHEMATIC SHEET 01 / 01</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">SCALE 1:1 • UNITS: MM / MIL</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-power-rail">
+              <span class="w-3 h-0.5 bg-power-rail inline-block"></span>
+              <span data-design-text-token="label-sm">PWR RAIL</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-sensor-green">
+              <span class="w-3 h-0.5 bg-sensor-green inline-block"></span>
+              <span data-design-text-token="label-sm">CMOS / CTRL</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-data-bus">
+              <span class="w-3 h-0.5 bg-data-bus inline-block"></span>
+              <span data-design-text-token="label-sm">MIPI / D0-D7</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-isp-cyan">
+              <span class="w-3 h-0.5 bg-isp-cyan inline-block"></span>
+              <span data-design-text-token="label-sm">ISP / SDIO</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Precision Orthogonal SVG Schematic -->
+        <div class="flex-1 p-gutter-md flex items-center justify-center cad-blueprint-grid overflow-x-auto">
+          <svg id="pcb-schematic-svg" viewBox="0 0 920 560" class="w-full h-auto min-w-[760px] max-w-[1040px]" role="img" aria-label="VAGESWARI-CAMERA 2-layer PCB schematic connecting Power Supply AMS1117, Mechanical Shutter Optocoupler, CMOS Image Sensor, and ISP Micro-SD Controller">
+            <defs>
+              <!-- Arrowhead for ruler callouts -->
+              <marker id="ruler-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9eb3a2"></path>
+              </marker>
+              <marker id="bus-arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#facc15"></path>
+              </marker>
+              <marker id="signal-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3fb950"></path>
+              </marker>
+              <marker id="signal-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00ffcc"></path>
+              </marker>
+            </defs>
+
+            <!-- Outer CAD Frame Border & Coordinate Ticks -->
+            <rect x="6" y="6" width="908" height="548" fill="none" stroke="#1c2e22" stroke-width="1"></rect>
+            <g fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="10">
+              <text x="14" y="20">A1</text>
+              <text x="235" y="20">B1</text>
+              <text x="460" y="20">C1</text>
+              <text x="690" y="20">D1</text>
+              <text x="892" y="20">E1</text>
+              <text x="14" y="546">A4</text>
+              <text x="892" y="546">E4</text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- ORTHOGONAL PCB TRACES (LEFT TO RIGHT)                        -->
+            <!-- ============================================================ -->
+
+            <!-- 1. RED POWER RAILS: +5V IN, +3.3V OUT, GND -->
+            <!-- +3.3V OUT from AMS1117 (x=280, y=96) to CMOS VDD_3V3 (x=370, y=170) & ISP VCC_3V3 (x=680, y=134) -->
+            <path d="M 280 96 L 325 96 L 325 170 L 370 170" fill="none" stroke="#ff4d4f" stroke-width="2.5"></path>
+            <path d="M 325 96 L 325 60 L 645 60 L 645 134 L 680 134" fill="none" stroke="#ff4d4f" stroke-width="2"></path>
+            <circle cx="325" cy="96" r="3.5" fill="#ff4d4f"></circle>
+
+            <!-- GND Rail from AMS1117 (x=280, y=132) down to CMOS GND (x=370, y=200) and bottom GND bus -->
+            <path d="M 280 132 L 308 132 L 308 200 L 370 200" fill="none" stroke="#9eb3a2" stroke-width="1.5" stroke-dasharray="4 3"></path>
+            <path d="M 308 200 L 308 490 L 680 490 L 680 420" fill="none" stroke="#9eb3a2" stroke-width="1.5" stroke-dasharray="4 3"></path>
+            <circle cx="308" cy="200" r="3" fill="#9eb3a2"></circle>
+
+            <!-- +3.3V Pull-up feed to Shutter Optocoupler -->
+            <path d="M 325 170 L 325 328 L 280 328" fill="none" stroke="#ff4d4f" stroke-width="1.5"></path>
+            <circle cx="325" cy="170" r="3.5" fill="#ff4d4f"></circle>
+
+            <!-- 2. SHUTTER TRIGGER SIGNAL TRACE (Bottom-Left -> ISP GPIO_04) -->
+            <path id="trace-shutter-irq" d="M 280 414 L 580 414 L 580 392 L 680 392" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#signal-arrow-green)"></path>
+            <text x="345" y="406" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">SHUTTER_IRQ (ACTIVE LOW)</text>
+
+            <!-- 3. CMOS CONTROL TRACES (XCLK, SDA, SCL) -> ISP -->
+            <path d="M 550 164 L 680 164" fill="none" stroke="#3fb950" stroke-width="1.75" marker-end="url(#signal-arrow-green)"></path>
+            <path d="M 550 192 L 680 192" fill="none" stroke="#3fb950" stroke-width="1.75"></path>
+            <path d="M 550 220 L 680 220" fill="none" stroke="#3fb950" stroke-width="1.75"></path>
+            <text x="595" y="158" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="9">24MHz XCLK</text>
+            <text x="595" y="186" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">I2C SDA</text>
+            <text x="595" y="214" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">I2C SCL</text>
+
+            <!-- 4. YELLOW MIPI / PARALLEL DATA BUS LINES (CMOS D0-D7 -> ISP) -->
+            <g id="trace-data-bus">
+              <path d="M 550 256 L 680 256" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#bus-arrow-yellow)"></path>
+              <path d="M 550 270 L 680 270" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#bus-arrow-yellow)"></path>
+              <path d="M 550 284 L 680 284" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#bus-arrow-yellow)"></path>
+              <path d="M 550 298 L 680 298" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#bus-arrow-yellow)"></path>
+              <path d="M 550 312 L 680 312" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#bus-arrow-yellow)"></path>
+              <path d="M 550 326 L 680 326" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#bus-arrow-yellow)"></path>
+            </g>
+            <rect x="572" y="276" width="84" height="22" rx="2" fill="#050d08" stroke="#facc15" stroke-width="1"></rect>
+            <text x="614" y="291" text-anchor="middle" fill="#facc15" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">D0-D7 BUS</text>
+
+            <!-- ============================================================ -->
+            <!-- BLOCK 1: TOP-LEFT POWER SUPPLY & 3.3V REGULATOR (AMS1117)    -->
+            <!-- ============================================================ -->
+            <g transform="translate(30, 42)">
+              <rect x="0" y="0" width="250" height="190" rx="3" fill="#0b1610" stroke="#ff4d4f" stroke-width="1.5"></rect>
+              <rect x="0" y="0" width="250" height="26" rx="2" fill="#18281e" stroke="#ff4d4f" stroke-width="1"></rect>
+              <text x="10" y="17" fill="#ff4d4f" font-family="&#39;Space Mono&#39;, monospace" font-size="11" font-weight="700">U1: POWER SUPPLY (AMS1117-3.3)</text>
+
+              <!-- +5V IN Rail -->
+              <line x1="12" y1="54" x2="72" y2="54" stroke="#ff4d4f" stroke-width="2.5"></line>
+              <circle cx="12" cy="54" r="3.5" fill="#ff4d4f"></circle>
+              <text x="12" y="45" fill="#ff4d4f" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">+5V IN</text>
+
+              <!-- Decoupling Cap C1 (Input) -->
+              <line x1="52" y1="54" x2="52" y2="76" stroke="#ff4d4f" stroke-width="1.5"></line>
+              <line x1="42" y1="76" x2="62" y2="76" stroke="#d8e6da" stroke-width="2"></line>
+              <line x1="42" y1="83" x2="62" y2="83" stroke="#d8e6da" stroke-width="2"></line>
+              <line x1="52" y1="83" x2="52" y2="104" stroke="#9eb3a2" stroke-width="1.5"></line>
+              <text x="10" y="79" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">C1</text>
+              <text x="10" y="90" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">10µF</text>
+
+              <!-- AMS1117 IC Body -->
+              <rect x="72" y="42" width="102" height="66" rx="2" fill="#101d15" stroke="#ff4d4f" stroke-width="1.5"></rect>
+              <text x="123" y="64" text-anchor="middle" fill="#d8e6da" font-family="&#39;Space Mono&#39;, monospace" font-size="11" font-weight="700">AMS1117</text>
+              <text x="123" y="80" text-anchor="middle" fill="#ff4d4f" font-family="&#39;Space Mono&#39;, monospace" font-size="10">3.3V LDO</text>
+              <text x="123" y="96" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">800mA MAX</text>
+
+              <!-- +3.3V OUT Rail -->
+              <line x1="174" y1="54" x2="250" y2="54" stroke="#ff4d4f" stroke-width="2.5"></line>
+              <text x="184" y="45" fill="#ff4d4f" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">+3.3V OUT</text>
+
+              <!-- Decoupling Caps C2 / C3 (Output) -->
+              <line x1="204" y1="54" x2="204" y2="76" stroke="#ff4d4f" stroke-width="1.5"></line>
+              <line x1="194" y1="76" x2="214" y2="76" stroke="#d8e6da" stroke-width="2"></line>
+              <line x1="194" y1="83" x2="214" y2="83" stroke="#d8e6da" stroke-width="2"></line>
+              <line x1="204" y1="83" x2="204" y2="104" stroke="#9eb3a2" stroke-width="1.5"></line>
+              <text x="217" y="82" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">C2</text>
+              <text x="217" y="93" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">100nF</text>
+
+              <!-- Common GND Rail inside U1 -->
+              <line x1="48" y1="104" x2="250" y2="104" stroke="#9eb3a2" stroke-width="1.5"></line>
+              <line x1="123" y1="108" x2="123" y2="124" stroke="#9eb3a2" stroke-width="1.5"></line>
+              <text x="218" y="120" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">GND</text>
+              <!-- GND Symbol -->
+              <line x1="111" y1="124" x2="135" y2="124" stroke="#9eb3a2" stroke-width="1.5"></line>
+              <line x1="115" y1="129" x2="131" y2="129" stroke="#9eb3a2" stroke-width="1.5"></line>
+              <line x1="119" y1="134" x2="127" y2="134" stroke="#9eb3a2" stroke-width="1.5"></line>
+
+              <!-- C3 Bulk Cap Note -->
+              <text x="12" y="162" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">DECOUPLING: C1 10µF / C2 100nF / C3 22µF</text>
+              <text x="12" y="176" fill="#ff4d4f" font-family="&#39;Space Mono&#39;, monospace" font-size="9">RIPPLE: &lt; 15mVpp @ 3.30V NOMINAL</text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- BLOCK 2: BOTTOM-LEFT SHUTTER SWITCH & DEBOUNCE OPTOCOUPLER   -->
+            <!-- ============================================================ -->
+            <g transform="translate(30, 300)">
+              <rect x="0" y="0" width="250" height="200" rx="3" fill="#0b1610" stroke="#3d5444" stroke-width="1.5"></rect>
+              <rect x="0" y="0" width="250" height="26" rx="2" fill="#18281e" stroke="#3d5444" stroke-width="1"></rect>
+              <text x="10" y="17" fill="#d8e6da" font-family="&#39;Space Mono&#39;, monospace" font-size="11" font-weight="700">SW1 &amp; U2: SHUTTER OPTO-DEBOUNCE</text>
+
+              <!-- Tactile Switch Symbol (Interactive Click Target) -->
+              <g id="svg-shutter-switch" class="cursor-pointer">
+                <rect x="12" y="42" width="96" height="72" rx="2" fill="#101d15" stroke="#3fb950" stroke-width="1" stroke-dasharray="3 2"></rect>
+                <text x="60" y="56" text-anchor="middle" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="9" font-weight="700">SW1 TACTILE</text>
+                <!-- Switch terminals & lever -->
+                <line x1="22" y1="88" x2="40" y2="88" stroke="#d8e6da" stroke-width="2"></line>
+                <circle cx="42" cy="88" r="3" fill="#3fb950"></circle>
+                <line id="sw1-lever" x1="42" y1="88" x2="74" y2="74" stroke="#facc15" stroke-width="2.5"></line>
+                <line x1="60" y1="68" x2="60" y2="80" stroke="#9eb3a2" stroke-width="1.5"></line>
+                <line x1="53" y1="68" x2="67" y2="68" stroke="#9eb3a2" stroke-width="2"></line>
+                <circle cx="76" cy="88" r="3" fill="#3fb950"></circle>
+                <line x1="76" y1="88" x2="98" y2="88" stroke="#d8e6da" stroke-width="2"></line>
+                <text x="60" y="106" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="8">[CLICK TO PULSE]</text>
+              </g>
+
+              <!-- Pull-up Resistor R1 (10k) -->
+              <line x1="120" y1="28" x2="120" y2="46" stroke="#ff4d4f" stroke-width="1.5"></line>
+              <path d="M 120 46 L 114 50 L 126 56 L 114 62 L 126 68 L 114 74 L 120 78" fill="none" stroke="#d8e6da" stroke-width="1.75"></path>
+              <line x1="120" y1="78" x2="120" y2="88" stroke="#d8e6da" stroke-width="1.5"></line>
+              <line x1="108" y1="88" x2="146" y2="88" stroke="#d8e6da" stroke-width="1.5"></line>
+              <text x="131" y="64" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">R1 10kΩ</text>
+
+              <!-- Optocoupler U2 (PC817) -->
+              <rect x="146" y="42" width="92" height="90" rx="2" fill="#101d15" stroke="#00ffcc" stroke-width="1.5"></rect>
+              <text x="192" y="56" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">U2 PC817</text>
+              <!-- LED side -->
+              <polygon points="158,78 158,96 172,87" fill="none" stroke="#3fb950" stroke-width="1.5"></polygon>
+              <line x1="172" y1="78" x2="172" y2="96" stroke="#3fb950" stroke-width="1.5"></line>
+              <!-- Optical waves -->
+              <line x1="178" y1="82" x2="192" y2="82" stroke="#facc15" stroke-width="1.2" marker-end="url(#bus-arrow-yellow)"></line>
+              <line x1="178" y1="92" x2="192" y2="92" stroke="#facc15" stroke-width="1.2" marker-end="url(#bus-arrow-yellow)"></line>
+              <!-- Phototransistor side -->
+              <line x1="204" y1="74" x2="204" y2="104" stroke="#d8e6da" stroke-width="2"></line>
+              <line x1="204" y1="82" x2="224" y2="70" stroke="#d8e6da" stroke-width="1.5"></line>
+              <line x1="204" y1="96" x2="224" y2="114" stroke="#3fb950" stroke-width="2"></line>
+              <line x1="224" y1="114" x2="250" y2="114" stroke="#3fb950" stroke-width="2"></line>
+              <text x="192" y="124" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="8">OPTO ISOLATOR</text>
+
+              <text x="12" y="162" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="9">DEBOUNCE: RC 15ms + SCHMITT</text>
+              <text x="12" y="176" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="9">OUT: TRIG_IRQ -&gt; ISP GPIO_04</text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- BLOCK 3: CENTER-LEFT CMOS IMAGE SENSOR (#3fb950)             -->
+            <!-- ============================================================ -->
+            <g transform="translate(370, 120)">
+              <rect x="0" y="0" width="180" height="240" rx="3" fill="#0b1610" stroke="#3fb950" stroke-width="2"></rect>
+              <rect x="0" y="0" width="180" height="28" rx="2" fill="#18281e" stroke="#3fb950" stroke-width="1"></rect>
+              <text x="90" y="18" text-anchor="middle" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="11" font-weight="700">CMOS IMAGE SENSOR</text>
+
+              <!-- Sensor Optical Die Graphic -->
+              <rect x="44" y="42" width="92" height="54" rx="2" fill="#050d08" stroke="#3fb950" stroke-width="1"></rect>
+              <rect x="52" y="48" width="76" height="42" fill="#101d15" stroke="#3fb950" stroke-width="1" stroke-dasharray="2 2"></rect>
+              <text x="90" y="67" text-anchor="middle" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">OV5640</text>
+              <text x="90" y="80" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="8">5MP ACTIVE PIXEL</text>
+
+              <!-- Left Pins: VDD_3V3, GND -->
+              <circle cx="0" cy="50" r="3.5" fill="#ff4d4f"></circle>
+              <text x="8" y="54" fill="#ff4d4f" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">VDD_3V3</text>
+
+              <circle cx="0" cy="80" r="3.5" fill="#9eb3a2"></circle>
+              <text x="8" y="84" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">GND</text>
+
+              <!-- Right Pins: XCLK, SDA, SCL, D0-D7 -->
+              <g text-anchor="end" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">
+                <circle cx="180" cy="44" r="3.5" fill="#3fb950"></circle>
+                <text x="172" y="48" fill="#3fb950">XCLK</text>
+
+                <circle cx="180" cy="72" r="3.5" fill="#3fb950"></circle>
+                <text x="172" y="76" fill="#d8e6da">SDA</text>
+
+                <circle cx="180" cy="100" r="3.5" fill="#3fb950"></circle>
+                <text x="172" y="104" fill="#d8e6da">SCL</text>
+
+                <circle cx="180" cy="136" r="3.5" fill="#facc15"></circle>
+                <text x="172" y="140" fill="#facc15">D0</text>
+
+                <circle cx="180" cy="150" r="3.5" fill="#facc15"></circle>
+                <text x="172" y="154" fill="#facc15">D1-D2</text>
+
+                <circle cx="180" cy="164" r="3.5" fill="#facc15"></circle>
+                <text x="172" y="168" fill="#facc15">D3-D4</text>
+
+                <circle cx="180" cy="178" r="3.5" fill="#facc15"></circle>
+                <text x="172" y="182" fill="#facc15">D5</text>
+
+                <circle cx="180" cy="192" r="3.5" fill="#facc15"></circle>
+                <text x="172" y="196" fill="#facc15">D6</text>
+
+                <circle cx="180" cy="206" r="3.5" fill="#facc15"></circle>
+                <text x="172" y="210" fill="#facc15">D7</text>
+              </g>
+
+              <text x="10" y="226" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="9">DVP 8-BIT PARALLEL / MIPI</text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- BLOCK 4: RIGHT ISP & MICRO-SD STORAGE CONTROLLER (#00ffcc)   -->
+            <!-- ============================================================ -->
+            <g transform="translate(680, 92)">
+              <rect x="0" y="0" width="212" height="330" rx="3" fill="#0b1610" stroke="#00ffcc" stroke-width="2"></rect>
+              <rect x="0" y="0" width="212" height="28" rx="2" fill="#18281e" stroke="#00ffcc" stroke-width="1"></rect>
+              <text x="106" y="18" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="11" font-weight="700">ISP &amp; MICRO-SD CONTROLLER</text>
+
+              <!-- Left Pins on ISP -->
+              <g font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">
+                <circle cx="0" cy="26" r="3.5" fill="#ff4d4f"></circle>
+                <text x="8" y="30" fill="#ff4d4f">VCC_3V3</text>
+
+                <circle cx="0" cy="72" r="3.5" fill="#3fb950"></circle>
+                <text x="8" y="76" fill="#3fb950">XCLK_OUT</text>
+
+                <circle cx="0" cy="100" r="3.5" fill="#3fb950"></circle>
+                <text x="8" y="104" fill="#d8e6da">I2C_SDA</text>
+
+                <circle cx="0" cy="128" r="3.5" fill="#3fb950"></circle>
+                <text x="8" y="132" fill="#d8e6da">I2C_SCL</text>
+
+                <circle cx="0" cy="164" r="3.5" fill="#facc15"></circle>
+                <text x="8" y="168" fill="#facc15">DVP_D0</text>
+                <text x="8" y="182" fill="#facc15">DVP_D1-D2</text>
+                <text x="8" y="196" fill="#facc15">DVP_D3-D4</text>
+                <text x="8" y="210" fill="#facc15">DVP_D5</text>
+                <text x="8" y="224" fill="#facc15">DVP_D6</text>
+                <circle cx="0" cy="234" r="3.5" fill="#facc15"></circle>
+                <text x="8" y="238" fill="#facc15">DVP_D7</text>
+
+                <circle cx="0" cy="300" r="3.5" fill="#3fb950"></circle>
+                <text x="8" y="304" fill="#3fb950">GPIO_04 (IRQ)</text>
+              </g>
+
+              <!-- Internal ISP Core + Micro-SD Card Slot Sub-block -->
+              <rect x="98" y="44" width="102" height="106" rx="2" fill="#101d15" stroke="#00ffcc" stroke-width="1"></rect>
+              <text x="149" y="66" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">ISP ENGINE</text>
+              <text x="149" y="84" text-anchor="middle" fill="#d8e6da" font-family="&#39;Space Mono&#39;, monospace" font-size="9">BAYER -&gt; YUV</text>
+              <text x="149" y="100" text-anchor="middle" fill="#d8e6da" font-family="&#39;Space Mono&#39;, monospace" font-size="9">JPEG / RAW10</text>
+              <text x="149" y="118" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="8">DMA BUFFER</text>
+              <text x="149" y="134" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="8">480Mbps</text>
+
+              <!-- Internal SDIO Bus -->
+              <path d="M 149 150 L 149 188" fill="none" stroke="#00ffcc" stroke-width="2" marker-end="url(#signal-arrow-cyan)"></path>
+              <text x="155" y="174" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="8">SDIO 4-BIT</text>
+
+              <!-- Micro-SD Slot -->
+              <rect x="98" y="192" width="102" height="114" rx="2" fill="#050d08" stroke="#00ffcc" stroke-width="1.5"></rect>
+              <text x="149" y="212" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">MICRO-SD</text>
+              <text x="149" y="228" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="8">SD_CLK / CMD</text>
+              <text x="149" y="242" text-anchor="middle" fill="#9eb3a2" font-family="&#39;Space Mono&#39;, monospace" font-size="8">SD_DAT0..DAT3</text>
+              <rect x="114" y="256" width="70" height="34" rx="1" fill="#18281e" stroke="#00ffcc" stroke-width="1"></rect>
+              <text id="sd-status-svg" x="149" y="277" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="9" font-weight="700">SD_IDLE</text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- RULER-STYLE CALLOUT ARROWS POINTING TO KEY TRACES            -->
+            <!-- ============================================================ -->
+            <g id="ruler-callouts" font-family="&#39;Space Mono&#39;, monospace" font-size="9">
+              <!-- Callout 1: +3.3V Power Rail -->
+              <line x1="460" y1="36" x2="460" y2="56" stroke="#9eb3a2" stroke-width="1" marker-end="url(#ruler-arrow)"></line>
+              <line x1="360" y1="36" x2="570" y2="36" stroke="#9eb3a2" stroke-width="1"></line>
+              <line x1="360" y1="31" x2="360" y2="41" stroke="#9eb3a2" stroke-width="1"></line>
+              <line x1="570" y1="31" x2="570" y2="41" stroke="#9eb3a2" stroke-width="1"></line>
+              <text x="465" y="31" text-anchor="middle" fill="#d8e6da">RAIL: +3.3V_REG (24 MIL / 0.61mm)</text>
+
+              <!-- Callout 2: D0-D7 Yellow Bus -->
+              <line x1="614" y1="382" x2="614" y2="332" stroke="#9eb3a2" stroke-width="1" marker-end="url(#ruler-arrow)"></line>
+              <line x1="540" y1="382" x2="668" y2="382" stroke="#9eb3a2" stroke-width="1"></line>
+              <line x1="540" y1="377" x2="540" y2="387" stroke="#9eb3a2" stroke-width="1"></line>
+              <line x1="668" y1="377" x2="668" y2="387" stroke="#9eb3a2" stroke-width="1"></line>
+              <text x="604" y="396" text-anchor="middle" fill="#facc15">Z0 = 50Ω MATCHED PARALLEL BUS</text>
+
+              <!-- Callout 3: Shutter IRQ Trace -->
+              <line x1="440" y1="452" x2="440" y2="420" stroke="#9eb3a2" stroke-width="1" marker-end="url(#ruler-arrow)"></line>
+              <line x1="340" y1="452" x2="555" y2="452" stroke="#9eb3a2" stroke-width="1"></line>
+              <line x1="340" y1="447" x2="340" y2="457" stroke="#9eb3a2" stroke-width="1"></line>
+              <line x1="555" y1="447" x2="555" y2="457" stroke="#9eb3a2" stroke-width="1"></line>
+              <text x="447" y="466" text-anchor="middle" fill="#d8e6da">TRACE: TRIG_IRQ (8 MIL / 15ms DEBOUNCE)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right Side: Technical Pinout & Voltage Spec Card -->
+      <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-gutter-lg">
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-lg h-full">
+          <header class="border-b border-outline-variant pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface uppercase">Technical Pinout &amp; Voltage Spec</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-isp-cyan">VC-2026-EC3</span>
+          </header>
+
+          <!-- Voltage Rail Telemetry -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-power-rail uppercase">Power Rail Specifications</h3>
+            <div class="bg-surface-container border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm font-label text-label-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="text-on-surface-variant">+5V_IN (USB/EXT)</span>
+                <span data-design-text-token="label-sm" class="text-power-rail tabular-nums">5.00V ±5%</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="text-on-surface-variant">+3V3_OUT (AMS1117)</span>
+                <span data-design-text-token="label-sm" class="text-sensor-green tabular-nums">3.30V / 800mA</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="text-on-surface-variant">CMOS_VDD_3V3</span>
+                <span data-design-text-token="label-sm" class="text-sensor-green tabular-nums">3.30V / 140mA</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="text-on-surface-variant">ISP_VCC_3V3</span>
+                <span data-design-text-token="label-sm" class="text-isp-cyan tabular-nums">3.30V / 260mA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMOS & ISP Pinout Table -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-sensor-green uppercase">CMOS Sensor Pinout</h3>
+            <div class="bg-surface-container border border-outline-variant rounded-sm overflow-hidden">
+              <table class="w-full text-left border-collapse font-label text-label-sm">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-high text-on-surface-variant">
+                    <th class="py-gutter-xs px-gutter-sm font-normal" data-design-text-token="label-sm">PIN</th>
+                    <th class="py-gutter-xs px-gutter-sm font-normal" data-design-text-token="label-sm">NET / DIR</th>
+                    <th class="py-gutter-xs px-gutter-sm font-normal text-right" data-design-text-token="label-sm">LEVEL</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-gutter-xs px-gutter-sm text-power-rail">VDD_3V3</td>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface">PWR IN</td>
+                    <td class="py-gutter-xs px-gutter-sm text-right text-on-surface-variant tabular-nums">3.30V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface-variant">GND</td>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface">L2 PLANE</td>
+                    <td class="py-gutter-xs px-gutter-sm text-right text-on-surface-variant tabular-nums">0.00V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-xs px-gutter-sm text-sensor-green">XCLK</td>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface">CLK IN</td>
+                    <td class="py-gutter-xs px-gutter-sm text-right text-on-surface-variant tabular-nums">24 MHz</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-xs px-gutter-sm text-sensor-green">SDA / SCL</td>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface">I2C CTRL</td>
+                    <td class="py-gutter-xs px-gutter-sm text-right text-on-surface-variant tabular-nums">400 kHz</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-xs px-gutter-sm text-data-bus">D0–D7</td>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface">DVP BUS</td>
+                    <td class="py-gutter-xs px-gutter-sm text-right text-on-surface-variant tabular-nums">50Ω / 3.3V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-xs px-gutter-sm text-isp-cyan">TRIG_IRQ</td>
+                    <td class="py-gutter-xs px-gutter-sm text-on-surface">OPTO OUT</td>
+                    <td class="py-gutter-xs px-gutter-sm text-right text-on-surface-variant tabular-nums">ACTIVE LO</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2-Layer PCB Stackup Note -->
+          <div class="mt-auto bg-surface-container border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-isp-cyan uppercase">2-Layer PCB Stackup</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              L1 (Top): 1oz Cu signal routing, AMS1117 thermal pad, and 50Ω D0–D7 bus. L2 (Bottom): Solid unbroken GND return plane.
+            </p>
+          </div>
+        </article>
+      </aside>
+    </main>
+
+    <!-- Oscilloscope Signal Timing & Waveform Analysis -->
+    <section aria-label="Oscilloscope Signal Timing and Waveform Analysis" class="px-gutter-lg pb-gutter-lg">
+      <div class="bg-surface-container-lowest border border-outline rounded-sm overflow-hidden flex flex-col">
+        <!-- Oscilloscope Header Bar -->
+        <div class="border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface uppercase">Oscilloscope Signal Timing &amp; Waveform Analysis</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">TIMEBASE: 5.0 ms/DIV • 200 MSa/s</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="scope-trig-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-high text-sensor-green border border-sensor-green rounded-sm font-label text-label-sm uppercase">
+              <span data-design-text-token="label-sm">TRIG: FALLING CH1 (1.65V)</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 4-Channel Graticule & Timing Waveforms -->
+        <div class="p-gutter-md cad-blueprint-grid overflow-x-auto">
+          <svg id="oscilloscope-svg" viewBox="0 0 1160 228" class="w-full h-auto min-w-[820px]" role="img" aria-label="4-channel oscilloscope timing diagram for SHUTTER_IRQ, XCLK, D0-D7 bus, and SDIO write strobe">
+            <!-- Graticule Grid (10 cols x 4 rows) -->
+            <rect x="130" y="16" width="1010" height="176" fill="#040a06" stroke="#3d5444" stroke-width="1"></rect>
+            <g stroke="#1c2e22" stroke-width="1">
+              <line x1="231" y1="16" x2="231" y2="192"></line>
+              <line x1="332" y1="16" x2="332" y2="192"></line>
+              <line x1="433" y1="16" x2="433" y2="192"></line>
+              <line x1="534" y1="16" x2="534" y2="192"></line>
+              <line x1="635" y1="16" x2="635" y2="192"></line>
+              <line x1="736" y1="16" x2="736" y2="192"></line>
+              <line x1="837" y1="16" x2="837" y2="192"></line>
+              <line x1="938" y1="16" x2="938" y2="192"></line>
+              <line x1="1039" y1="16" x2="1039" y2="192"></line>
+              <line x1="130" y1="60" x2="1140" y2="60"></line>
+              <line x1="130" y1="104" x2="1140" y2="104"></line>
+              <line x1="130" y1="148" x2="1140" y2="148"></line>
+            </g>
+
+            <!-- Debounce Window Shading (T0=240 to T1=433) -->
+            <rect x="240" y="16" width="193" height="176" fill="#3fb950" fill-opacity="0.06"></rect>
+
+            <!-- Channel Labels (Left Column) -->
+            <g font-family="&#39;Space Mono&#39;, monospace" font-size="10" font-weight="700">
+              <text x="12" y="36" fill="#3fb950">CH1 SHUTTER_IRQ</text>
+              <text x="12" y="50" fill="#9eb3a2" font-weight="400" font-size="9">3.30V / ACTIVE LO</text>
+
+              <text x="12" y="80" fill="#3fb950">CH2 24MHz XCLK</text>
+              <text x="12" y="94" fill="#9eb3a2" font-weight="400" font-size="9">CMOS MASTER CLK</text>
+
+              <text x="12" y="124" fill="#facc15">CH3 D0-D7 BUS</text>
+              <text x="12" y="138" fill="#9eb3a2" font-weight="400" font-size="9">8-BIT DVP FRAME</text>
+
+              <text x="12" y="168" fill="#00ffcc">CH4 SDIO_WR</text>
+              <text x="12" y="182" fill="#9eb3a2" font-weight="400" font-size="9">MICRO-SD STROBE</text>
+            </g>
+
+            <!-- CH1: SHUTTER_IRQ Waveform (High 3.3V -> Falling T0=240 -> Low until T1=433 -> Rising recovery) -->
+            <path d="M 130 28 L 238 28 L 242 50 L 431 50 L 435 28 L 1140 28" fill="none" stroke="#3fb950" stroke-width="2"></path>
+            <text x="336" y="42" text-anchor="middle" fill="#3fb950" font-family="&#39;Space Mono&#39;, monospace" font-size="9">15.0ms DEBOUNCE</text>
+
+            <!-- CH2: 24MHz XCLK Square Wave Envelope -->
+            <path d="M 130 92 L 240 92 L 240 72 L 248 72 L 248 92 L 256 92 L 256 72 L 264 72 L 264 92 L 272 92 L 272 72 L 280 72 L 280 92 L 288 92 L 288 72 L 296 72 L 296 92 L 304 92 L 304 72 L 312 72 L 312 92 L 320 92 L 320 72 L 328 72 L 328 92 L 336 92 L 336 72 L 344 72 L 344 92 L 352 92 L 352 72 L 360 72 L 360 92 L 368 92 L 368 72 L 376 72 L 376 92 L 384 92 L 384 72 L 392 72 L 392 92 L 400 92 L 400 72 L 408 72 L 408 92 L 416 92 L 416 72 L 424 72 L 424 92 L 432 92 L 432 72 L 440 72 L 440 92 L 448 92 L 448 72 L 456 72 L 456 92 L 464 92 L 464 72 L 472 72 L 472 92 L 480 92 L 480 72 L 488 72 L 488 92 L 496 92 L 496 72 L 504 72 L 504 92 L 512 92 L 512 72 L 520 72 L 520 92 L 528 92 L 528 72 L 536 72 L 536 92 L 544 92 L 544 72 L 552 72 L 552 92 L 560 92 L 560 72 L 568 72 L 568 92 L 576 92 L 576 72 L 584 72 L 584 92 L 592 92 L 592 72 L 600 72 L 600 92 L 608 92 L 608 72 L 616 72 L 616 92 L 624 92 L 624 72 L 632 72 L 632 92 L 640 92 L 640 72 L 648 72 L 648 92 L 656 92 L 656 72 L 664 72 L 664 92 L 672 92 L 672 72 L 680 72 L 680 92 L 688 92 L 688 72 L 696 72 L 696 92 L 704 92 L 704 72 L 712 72 L 712 92 L 720 92 L 720 72 L 728 72 L 728 92 L 736 92 L 736 72 L 744 72 L 744 92 L 752 92 L 752 72 L 760 72 L 760 92 L 768 92 L 768 72 L 776 72 L 776 92 L 784 92 L 784 72 L 792 72 L 792 92 L 800 92 L 800 72 L 808 72 L 808 92 L 816 92 L 816 72 L 824 72 L 824 92 L 832 92 L 832 72 L 840 72 L 840 92 L 1140 92" fill="none" stroke="#3fb950" stroke-width="1.5"></path>
+
+            <!-- CH3: D0-D7 Parallel Data Bus Packets (T1=433 to T2=840) -->
+            <path d="M 130 126 L 433 126 L 443 114 L 580 114 L 590 126 L 600 114 L 740 114 L 750 126 L 760 114 L 830 114 L 840 126 L 1140 126" fill="none" stroke="#facc15" stroke-width="1.75"></path>
+            <path d="M 433 126 L 443 138 L 580 138 L 590 126 L 600 138 L 740 138 L 750 126 L 760 138 L 830 138 L 840 126" fill="none" stroke="#facc15" stroke-width="1.75"></path>
+            <g fill="#facc15" font-family="&#39;Space Mono&#39;, monospace" font-size="9" text-anchor="middle">
+              <text x="512" y="129">SOF + BAYER_H</text>
+              <text x="670" y="129">PIXEL_STREAM</text>
+              <text x="795" y="129">EOF</text>
+            </g>
+
+            <!-- CH4: SDIO_WR Strobe Burst (T2=840 to 1080) -->
+            <path d="M 130 178 L 840 178 L 844 156 L 870 156 L 874 178 L 886 178 L 890 156 L 940 156 L 944 178 L 956 178 L 960 156 L 1010 156 L 1014 178 L 1026 178 L 1030 156 L 1076 156 L 1080 178 L 1140 178" fill="none" stroke="#00ffcc" stroke-width="2"></path>
+            <text x="960" y="170" text-anchor="middle" fill="#00ffcc" font-family="&#39;Space Mono&#39;, monospace" font-size="9">SDIO 4-BIT WR_SECTOR</text>
+
+            <!-- Vertical Timing Cursors -->
+            <g stroke-dasharray="3 3" stroke-width="1" font-family="&#39;Space Mono&#39;, monospace" font-size="9">
+              <line x1="240" y1="16" x2="240" y2="196" stroke="#ff4d4f"></line>
+              <text x="240" y="212" text-anchor="middle" fill="#ff4d4f">T0: 0.0ms</text>
+
+              <line x1="433" y1="16" x2="433" y2="196" stroke="#facc15"></line>
+              <text x="433" y="212" text-anchor="middle" fill="#facc15">T1: +15.0ms</text>
+
+              <line x1="840" y1="16" x2="840" y2="196" stroke="#00ffcc"></line>
+              <text x="840" y="212" text-anchor="middle" fill="#00ffcc">T2: +28.4ms</text>
+            </g>
+
+            <!-- Live Sweep Cursor (animated on Test Shutter Pulse) -->
+            <line id="scope-sweep-cursor" x1="130" y1="16" x2="130" y2="192" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0"></line>
+          </svg>
+        </div>
+
+        <!-- Oscilloscope Channel Measurement Footer -->
+        <div class="border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm grid grid-cols-2 lg:grid-cols-4 gap-gutter-md font-label text-label-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="text-sensor-green">CH1 Vpp / t_deb</span>
+            <span data-design-text-token="label-sm" class="text-on-surface tabular-nums">3.30V / 15.0ms</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="text-sensor-green">CH2 f_XCLK</span>
+            <span data-design-text-token="label-sm" class="text-on-surface tabular-nums">24.00 MHz (50%)</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="text-data-bus">CH3 DVP Rate</span>
+            <span data-design-text-token="label-sm" class="text-on-surface tabular-nums">48.0 MB/s</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="text-isp-cyan">CH4 Capture ΔT</span>
+            <span data-design-text-token="label-sm" class="text-on-surface tabular-nums">28.4 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Component Bill of Materials & Parts List -->
+    <section aria-label="Component Bill of Materials and Parts List" class="px-gutter-lg pb-gutter-lg">
+      <div class="bg-surface-container-lowest border border-outline rounded-sm overflow-hidden flex flex-col">
+        <!-- BOM Header Bar -->
+        <div class="border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface uppercase">Component Bill of Materials &amp; Parts List</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">BOM REV 3.0 • 8 LINE ITEMS • 10 TOTAL PARTS</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-high text-sensor-green border border-sensor-green rounded-sm font-label text-label-sm uppercase">
+              <span data-design-text-token="label-sm">ROHS COMPLIANT</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- BOM Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse font-label text-label-sm">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-high text-on-surface-variant">
+                <th class="py-gutter-sm px-gutter-md font-normal" data-design-text-token="label-sm">REF DES</th>
+                <th class="py-gutter-sm px-gutter-md font-normal" data-design-text-token="label-sm">MPN / PART</th>
+                <th class="py-gutter-sm px-gutter-md font-normal" data-design-text-token="label-sm">DESCRIPTION</th>
+                <th class="py-gutter-sm px-gutter-md font-normal" data-design-text-token="label-sm">PACKAGE</th>
+                <th class="py-gutter-sm px-gutter-md font-normal" data-design-text-token="label-sm">SUBSYSTEM</th>
+                <th class="py-gutter-sm px-gutter-md font-normal text-right" data-design-text-token="label-sm">QTY</th>
+                <th class="py-gutter-sm px-gutter-md font-normal text-right" data-design-text-token="label-sm">STATUS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-power-rail">U1</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">AMS1117-3.3</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">3.3V 800mA Low-Dropout Linear Regulator</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">SOT-223</td>
+                <td class="py-gutter-sm px-gutter-md text-power-rail">Power Supply</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-isp-cyan">U2</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">PC817X1NSZ0F</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">Phototransistor Optocoupler Isolator</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">SMD-4</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">Shutter Debounce</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-sensor-green">U3</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">OV5640-AF56</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">5MP CMOS Image Sensor (DVP 8-Bit / MIPI)</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">FPC-24</td>
+                <td class="py-gutter-sm px-gutter-md text-sensor-green">CMOS Sensor</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-isp-cyan">U4</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">VC-ISP320-SD</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">Image Signal Processor &amp; SDIO Host Controller</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">QFN-64</td>
+                <td class="py-gutter-sm px-gutter-md text-isp-cyan">ISP &amp; Storage</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-isp-cyan">J1</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">DM3AT-SF-PEJM5</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">Micro-SD Push-Push Card Socket (4-Bit SDIO)</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">SMD-10</td>
+                <td class="py-gutter-sm px-gutter-md text-isp-cyan">ISP &amp; Storage</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-sensor-green">SW1</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">PTS645SM43SMTR92</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">SPST Tactile Mechanical Shutter Trigger Switch</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">6x6mm SMD</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">Shutter Debounce</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-on-surface">R1</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">RC0603FR-0710KL</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">10kΩ ±1% 0.1W Pull-Up Resistor</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">0603</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">Shutter Debounce</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">1</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="py-gutter-sm px-gutter-md text-power-rail">C1–C3</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">GRM188R61A106ME69</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-variant">MLCC Decoupling Caps (10µF / 100nF / 22µF)</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface">0603 / 0805</td>
+                <td class="py-gutter-sm px-gutter-md text-power-rail">Power Supply</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-on-surface tabular-nums">3</td>
+                <td class="py-gutter-sm px-gutter-md text-right text-sensor-green">IN STOCK</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Interactive Status Bar: Test Shutter Pulse -->
+    <footer class="border-t border-outline bg-surface-container-lowest px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- COMPONENT: button-with-icon -->
+        <button id="btn-test-shutter" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-high text-isp-cyan border border-isp-cyan rounded-sm font-label text-label-md uppercase tracking-wider hover:bg-isp-cyan hover:text-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-isp-cyan transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-md">Test Shutter Pulse</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm bg-surface-container border border-outline-variant rounded-sm px-gutter-md py-gutter-xs">
+          <!-- COMPONENT: badge-dot -->
+          <span id="pulse-led" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Shutter pulse status indicator" class="inline-block w-2.5 h-2.5 rounded-full bg-sensor-green"></span>
+          <span id="pulse-status-text" data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">
+            IDLE — OPTO READY (3.30V)
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm text-on-surface-variant">
+        <span>PULSES: <strong id="pulse-count" class="text-on-surface tabular-nums">0000</strong></span>
+        <span>DEBOUNCE: <strong id="pulse-latency" class="text-sensor-green tabular-nums">15.0 ms</strong></span>
+        <span>SDIO: <strong id="sdio-state" class="text-isp-cyan">STANDBY</strong></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('btn-test-shutter');
+      var svgSwitch = document.getElementById('svg-shutter-switch');
+      var sw1Lever = document.getElementById('sw1-lever');
+      var pulseLed = document.getElementById('pulse-led');
+      var statusText = document.getElementById('pulse-status-text');
+      var pulseCountEl = document.getElementById('pulse-count');
+      var sdioStateEl = document.getElementById('sdio-state');
+      var sdStatusSvg = document.getElementById('sd-status-svg');
+      var traceShutter = document.getElementById('trace-shutter-irq');
+      var traceBus = document.getElementById('trace-data-bus');
+      var scopeCursor = document.getElementById('scope-sweep-cursor');
+      var scopeTrigBadge = document.getElementById('scope-trig-badge');
+
+      var count = 0;
+      var pulsing = false;
+
+      function triggerShutterPulse() {
+        if (pulsing) return;
+        pulsing = true;
+        count += 1;
+        pulseCountEl.textContent = String(count).padStart(4, '0');
+
+        // Phase 1: Switch closed & Optocoupler active
+        if (sw1Lever) sw1Lever.setAttribute('y2', '88');
+        pulseLed.className = 'inline-block w-2.5 h-2.5 rounded-full bg-data-bus';
+        statusText.textContent = 'PULSE ACTIVE — SW1 -> OPTO -> GPIO_04';
+        sdioStateEl.textContent = 'CAPTURING';
+        if (sdStatusSvg) sdStatusSvg.textContent = 'SD_BUSY';
+        if (traceShutter) traceShutter.classList.add('trace-pulse-active');
+        if (traceBus) traceBus.classList.add('trace-pulse-active');
+        if (scopeCursor) {
+          scopeCursor.setAttribute('stroke-opacity', '0.85');
+          scopeCursor.setAttribute('x1', '240');
+          scopeCursor.setAttribute('x2', '240');
+        }
+        if (scopeTrigBadge) {
+          scopeTrigBadge.textContent = "TRIG'D: CH1 T0 (0.0ms)";
+        }
+
+        setTimeout(function () {
+          // Phase 2: Data bus transfer & Micro-SD write
+          if (sw1Lever) sw1Lever.setAttribute('y2', '74');
+          pulseLed.className = 'inline-block w-2.5 h-2.5 rounded-full bg-isp-cyan';
+          statusText.textContent = 'FRAME LATCHED — WRITING D0-D7 TO MICRO-SD';
+          sdioStateEl.textContent = 'WRITING';
+          if (sdStatusSvg) sdStatusSvg.textContent = 'SD_WRITE';
+          if (scopeCursor) {
+            scopeCursor.setAttribute('x1', '840');
+            scopeCursor.setAttribute('x2', '840');
+          }
+          if (scopeTrigBadge) {
+            scopeTrigBadge.textContent = 'CAPTURING: T2 (+28.4ms)';
+          }
+
+          setTimeout(function () {
+            // Phase 3: Return to Idle Ready
+            pulseLed.className = 'inline-block w-2.5 h-2.5 rounded-full bg-sensor-green';
+            statusText.textContent = 'IDLE — OPTO READY (3.30V)';
+            sdioStateEl.textContent = 'STANDBY';
+            if (sdStatusSvg) sdStatusSvg.textContent = 'SD_IDLE';
+            if (traceShutter) traceShutter.classList.remove('trace-pulse-active');
+            if (traceBus) traceBus.classList.remove('trace-pulse-active');
+            if (scopeCursor) scopeCursor.setAttribute('stroke-opacity', '0');
+            if (scopeTrigBadge) {
+              scopeTrigBadge.textContent = 'TRIG: FALLING CH1 (1.65V)';
+            }
+            pulsing = false;
+          }, 550);
+        }, 400);
+      }
+
+      if (btn) btn.addEventListener('click', triggerShutterPulse);
+      if (svgSwitch) svgSwitch.addEventListener('click', triggerShutterPulse);
+    })();
+  </script>
+
+
+</body></html>

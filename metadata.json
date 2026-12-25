@@ -1,0 +1,6 @@
+{
+  "name": "Vageswari-Camera",
+  "description": "Interactive engineering drafting and manufacturing web app (DWG NO: VC-2026-A1) covering optical ray tracing, lost-wax casting, 2-layer CMOS sensor PCB schematics, exploded-to-assembled mechanics, hand-drawing sketch alignment, printable trace sheets, and Master BOM/QC verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
