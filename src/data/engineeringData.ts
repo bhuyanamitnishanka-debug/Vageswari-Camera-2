@@ -11,7 +11,7 @@ export interface DepartmentMeta {
   accentHex: string;
 }
 
-export const REFERENCE_VIDEO_PATH = '/assets/aistudio/Drawing_of_mechanical_camera_blu__1b49c5a9_9b095872.mp4';
+export const REFERENCE_VIDEO_PATH = `${import.meta.env.BASE_URL}assets/aistudio/Drawing_of_mechanical_camera_blu__1b49c5a9_9b095872.mp4`;
 
 export const DEPARTMENTS: DepartmentMeta[] = [
   {
