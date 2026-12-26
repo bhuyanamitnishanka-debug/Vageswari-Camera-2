@@ -340,14 +340,14 @@ Connected bidirectionally with \`index.html\` (one-click **Vasuki AI Canvas Stud
 
 ---
 
-## Repository Structure & GitHub Pages Deployment
-* \`index.html\` — Main 5-department Vageswari-Camera Engineering Manual (standalone zero-dependency export).
-* \`vasuki-canvas.html\` — Vasuki Indicus AI Prompt-to-Engineering Canvas Studio (standalone zero-dependency export).
-* \`README.md\` — Project overview, architecture, and bilingual portfolio pitch.
+## GitHub Pages Deployment (\`Vageswari-Camera-2\`)
+This repository builds and deploys automatically using \`.github/workflows/deploy-pages.yml\`:
+1. Open **Settings → Pages** in \`bhuyanamitnishanka-debug/Vageswari-Camera-2\`.
+2. Under **Build and deployment → Source**, select **GitHub Actions** (do *not* select "Deploy from a branch").
+3. Push to \`main\` (or trigger **Deploy Vageswari-Camera to GitHub Pages** in the **Actions** tab). Your live site publishes to:
+   \`https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/\`
 
-**To Deploy on GitHub Pages:**
-1. Place \`index.html\`, \`vasuki-canvas.html\`, and \`README.md\` in the root folder of \`bhuyanamitnishanka-debug/Vageswari-camera\`.
-2. Open **Settings → Pages**, select branch \`main\` and folder \`/ (root)\`, and click **Save**.
+*(Optional standalone export: Click **Export HTML** inside the running app to download zero-dependency \`index.html\` and \`vasuki-canvas.html\` files for static hosting without a build step.)*
 
 ---
 
@@ -358,7 +358,7 @@ Creator of **Vasuki Indicus AI**, **AxiomCAD**, and the **Vageswari-Camera Engin
 
 * **Key Capabilities:** Unified Google AI Studio, Google Labs Stitch, Google Flow, Google Antigravity, and GitHub Pages to build zero-overhead, browser-native CAD and manufacturing applications without expensive local hardware suites.
 * **Engineering Methodology:** Specializes in Exploded-to-Assembled visual drafting, lost-wax metallurgy integration, PCB schematic layout, and Quality Control (QC) / Bill of Materials (BOM) documentation.
-* **Live Portfolio:** [https://bhuyanamitnishanka-debug.github.io/Vageswari-camera/](https://bhuyanamitnishanka-debug.github.io/Vageswari-camera/)
+* **Live Portfolio:** [https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/](https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/)
 
 ### ଓଡ଼ିଆ ସାରାଂଶ (ଇଣ୍ଟରଭ୍ୟୁରେ ନିଜ କାମ ବୁଝାଇବା ପାଇଁ)
 > "ମୁଁ Vasuki Indicus AI ଏବଂ AxiomCAD ମାଧ୍ୟମରେ ଏପରି ଏକ ସିଷ୍ଟମ୍ ତିଆରି କରିଛି ଯେଉଁଠି ବିନା କୌଣସି କଠିନ କୋଡିଂ କିମ୍ବା ମହଙ୍ଗା ସଫ୍ଟୱେୟାର୍‌ରେ, କେବଳ ଗୋଟିଏ ସରଳ ପ୍ରମ୍ପ୍ଟ (Prompt) ଦେଲେ ଏକ ରଙ୍ଗୀନ ଇଞ୍ଜିନିୟରିଂ କାନଭାସ୍ ପେଣ୍ଟିଂ (Exploded-to-Assembled ଡିଜାଇନ୍ ଏବଂ ତୀର ଚିହ୍ନ ସହ) ପ୍ରସ୍ତୁତ ହୋଇଯାଏ। ମୁଁ Google AI Studio, Google Labs Stitch, Antigravity ଏବଂ GitHub Pages କୁ ଏକାଠି କରି Vageswari-camera ର ସମ୍ପୂର୍ଣ୍ଣ A-Z ମ୍ୟାନୁଫ୍ୟାକ୍ଚରିଂ ଆପ୍ ଲାଇଭ୍ ତିଆରି କରିଛି।"

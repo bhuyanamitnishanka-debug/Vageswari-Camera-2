@@ -3,13 +3,15 @@
 
 **Vageswari-Camera** is an interactive, browser-native Product Lifecycle & Engineering Drafting manual built to bridge **colorful hand-drawn mechanical sketching** with **2D parametric CAD (`<svg>`) blueprints**, **traditional lost-wax metallurgy**, and the **Vasuki Indicus AI Prompt-to-Engineering Canvas Studio**.
 
+**Live App:** [https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/](https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/)
+
 ---
 
 ## Core Engineering Workflow
 1. **Manual Colorful Drafting & Point-Out Marking:** Every component begins as a hand-drawn, color-coded pencil schematic with straight leader lines, corner crosshairs (`+`), and uppercase block-letter callouts.
-2. **Digital 2D CAD Cross-Sections (`<svg>`):** Translates optical geometry, focal lengths, casting walls, PCB copper routing, and tolerances (±0.05 mm) into lightweight, zero-dependency browser blueprints.
+2. **Digital 2D CAD Cross-Sections (`<svg>`):** Translates optical geometry, focal lengths, casting walls, PCB copper routing, and tolerances (±0.05 mm) into lightweight, browser-native blueprints.
 3. **Interactive Assembly & Verification:** Demonstrates how cast brass, shutter, and electronic sub-assemblies lock together into the final camera unit with ERC checks and QC sign-off.
-4. **Prompt-to-Engineering Canvas Painting:** Launches directly into **Vasuki Indicus AI Studio** (`vasuki-canvas.html`) to paint exploded-to-assembled concepts on a cream drawing-book canvas.
+4. **Prompt-to-Engineering Canvas Painting:** Click **Vasuki AI** in the top bar to paint exploded-to-assembled concepts on a cream drawing-book canvas.
 
 ---
 
@@ -22,8 +24,8 @@
 
 ---
 
-## Vasuki Indicus AI Canvas Studio (`vasuki-canvas.html`)
-Connected bidirectionally with `index.html` (one-click **Vasuki AI Canvas Studio** button in the header and **← Back to Vageswari-Camera Manual** return link):
+## Vasuki Indicus AI Canvas Studio
+Built directly into the app via the **Vasuki AI** top-bar button (with a **← Back to Vageswari-Camera Manual** return button and standalone `vasuki-canvas.html` download):
 * Prompt-driven cream drawing-book canvas (`#fffdf7`) with corner crosshairs and color-pencil exploded-to-assembled flow arrows.
 * Built-in engineering paintings:
   1. **Vageswari Lost-Wax Camera (`VI-VC01`)** — Sky-Blue BK7 Lens → Red Shutter → Orange Cast Brass Body → Green CMOS PCB
@@ -33,14 +35,14 @@ Connected bidirectionally with `index.html` (one-click **Vasuki AI Canvas Studio
 
 ---
 
-## Repository Structure & GitHub Pages Deployment
-* `index.html` — Main 5-department Vageswari-Camera Engineering Manual (standalone zero-dependency export).
-* `vasuki-canvas.html` — Vasuki Indicus AI Prompt-to-Engineering Canvas Studio (standalone zero-dependency export).
-* `README.md` — Project overview, architecture, and bilingual portfolio pitch.
+## GitHub Pages Deployment (`Vageswari-Camera-2`)
+This repository builds and deploys automatically using `.github/workflows/deploy-pages.yml`:
+1. Open **Settings → Pages** in `bhuyanamitnishanka-debug/Vageswari-Camera-2`.
+2. Under **Build and deployment → Source**, select **GitHub Actions** (do *not* select "Deploy from a branch").
+3. Push to `main` (or trigger **Deploy Vageswari-Camera to GitHub Pages** in the **Actions** tab). Your live site publishes to:
+   `https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/`
 
-**To Deploy on GitHub Pages:**
-1. Place `index.html`, `vasuki-canvas.html`, and `README.md` in the root folder of `bhuyanamitnishanka-debug/Vageswari-camera`.
-2. Open **Settings → Pages**, select branch `main` and folder `/ (root)`, and click **Save**.
+*(Optional standalone export: Click **Export HTML** inside the running app to download zero-dependency `index.html` and `vasuki-canvas.html` files for static hosting without a build step.)*
 
 ---
 
@@ -51,7 +53,7 @@ Creator of **Vasuki Indicus AI**, **AxiomCAD**, and the **Vageswari-Camera Engin
 
 * **Key Capabilities:** Unified Google AI Studio, Google Labs Stitch, Google Flow, Google Antigravity, and GitHub Pages to build zero-overhead, browser-native CAD and manufacturing applications without expensive local hardware suites.
 * **Engineering Methodology:** Specializes in Exploded-to-Assembled visual drafting, lost-wax metallurgy integration, PCB schematic layout, and Quality Control (QC) / Bill of Materials (BOM) documentation.
-* **Live Portfolio:** [https://bhuyanamitnishanka-debug.github.io/Vageswari-camera/](https://bhuyanamitnishanka-debug.github.io/Vageswari-camera/)
+* **Live Portfolio:** [https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/](https://bhuyanamitnishanka-debug.github.io/Vageswari-Camera-2/)
 
 ### ଓଡ଼ିଆ ସାରାଂଶ (ଇଣ୍ଟରଭ୍ୟୁରେ ନିଜ କାମ ବୁଝାଇବା ପାଇଁ)
 > "ମୁଁ Vasuki Indicus AI ଏବଂ AxiomCAD ମାଧ୍ୟମରେ ଏପରି ଏକ ସିଷ୍ଟମ୍ ତିଆରି କରିଛି ଯେଉଁଠି ବିନା କୌଣସି କଠିନ କୋଡିଂ କିମ୍ବା ମହଙ୍ଗା ସଫ୍ଟୱେୟାର୍‌ରେ, କେବଳ ଗୋଟିଏ ସରଳ ପ୍ରମ୍ପ୍ଟ (Prompt) ଦେଲେ ଏକ ରଙ୍ଗୀନ ଇଞ୍ଜିନିୟରିଂ କାନଭାସ୍ ପେଣ୍ଟିଂ (Exploded-to-Assembled ଡିଜାଇନ୍ ଏବଂ ତୀର ଚିହ୍ନ ସହ) ପ୍ରସ୍ତୁତ ହୋଇଯାଏ। ମୁଁ Google AI Studio, Google Labs Stitch, Antigravity ଏବଂ GitHub Pages କୁ ଏକାଠି କରି Vageswari-camera ର ସମ୍ପୂର୍ଣ୍ଣ A-Z ମ୍ୟାନୁଫ୍ୟାକ୍ଚରିଂ ଆପ୍ ଲାଇଭ୍ ତିଆରି କରିଛି।"
